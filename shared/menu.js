@@ -20,37 +20,49 @@
 function onOpen() {
   const workspaceSubMenu = ui
   .createMenu('GTM Workspace Selection')
-  .addItem('List GTM Accounts', 'writeGtmAccountsToSheet')
-  .addItem('List GTM Containers', 'writeSelectedGtmContainersToSheet')
-  .addItem('List GTM Workspaces', 'writeSelectedGtmWorkspacesToSheet')
+  .addItem('List GTM Accounts', 'listAccountsWithSummary')
+  .addItem('List GTM Containers', 'listContainersWithSummary')
+  .addItem('List GTM Workspaces', 'listWorkspacesWithSummary');
 
   const modifyParamsAndUserProperties = ui
   .createMenu('Parameters and User Properties')
-  .addItem('List Existing Parameters and User Properties', 'writeExistingParamsAndUserPropsToSheet')
-  .addItem('List Existing GA4 Tags', 'writeGA4TagsToParamsAndUserPropertiesSheet')
+  .addItem('List Existing Parameters and User Properties', 'listParamsAndUserPropsWithSummary')
+  .addItem('List Existing GA4 Tags', 'listGA4TagsForParamsWithSummary')
   .addItem('Modify Parameters and User Properties', 'modifyParametersAndUserProperties');
 
   const eventTags = ui
   .createMenu('Event Tags')
-  .addItem('List GA4 Event Tags', 'writeGA4EventTagstoSheet')
+  .addItem('List GA4 Event Tags', 'listEventTagsWithSummary')
   .addItem('Modify GA4 Event Tags', 'modifyGA4EventTags');
+
+  // Trigger Names: List and Rename have their own popups,
+  // so they call writeTriggerNamesToSheet and renameTriggersFromSheet directly.
+  const triggerNames = ui
+  .createMenu('Trigger Names')
+  .addItem('List', 'writeTriggerNamesToSheet')
+  .addItem('Rename', 'renameTriggersFromSheet');
+
+  // Variable Usage: List clears columns J to N first.
+  const variableUsage = ui
+  .createMenu('Variable Usage')
+  .addItem('List', 'listVariableUsageForRename')
+  .addItem('Rename', 'renameVariablesFromSheet')
+  .addItem('Delete', 'deleteUsageVariables');
 
   const listVariables = ui
   .createMenu('(Optional) GTM Variables')
-  .addItem('Add GTM Variable Dropdown List Items', 'writeGTMVariablesToValidationSheet');
-
-  const variableUsage = ui
-  .createMenu('Variable Usage')
-  .addItem('List', 'writeVariableUsageToSheet')
-  .addItem('Delete', 'deleteUsageVariables')
+  .addItem('Add GTM Variable Dropdown List Items', 'listValidationVariablesWithSummary');
 
   ui
   .createMenu('GA4 GTM Utilities')
   .addSubMenu(workspaceSubMenu)
   .addSubMenu(modifyParamsAndUserProperties)
   .addSubMenu(eventTags)
+  .addSubMenu(triggerNames)
   .addSubMenu(variableUsage)
-	.addSeparator()
+  .addSeparator()
   .addSubMenu(listVariables)
+  .addSeparator()
+  .addItem('Refresh How To Tab', 'writeHowToTab')
   .addToUi();
 }

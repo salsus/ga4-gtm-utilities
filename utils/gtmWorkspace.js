@@ -15,6 +15,15 @@
  */
 
 /**
+ * Shown when no workspace is ticked on the GTM Workspace sheet.
+ * (The original pointed to messageText.missingGTMWorkspace, which isn't
+ * defined anywhere, so the popup failed instead of explaining.)
+ */
+const missingWorkspaceMessage =
+  'No GTM workspace is selected. On the GTM Workspace sheet, tick one ' +
+  'workspace in the "Select Workspace" column, then try again.';
+
+/**
  * Writes a user's GTM accounts to the sheet.
  */
 function writeGtmAccountsToSheet() {
@@ -74,30 +83,30 @@ function writeSelectedGtmWorkspacesToSheet() {
 
 /**
  * Gets the selected workspace path from the GTM Workspace sheet.
- * return {string} The selected workspace path.
+ * @return {string} The selected workspace path, or '' if none is ticked.
  */
 function getSelectedWorkspacePath() {
   const workspaces = getDataFromSheet('gtmWorkspace', 'workspaces list');
   const selectedWorkspace = workspaces.filter(workspace => workspace[2]);
   if (selectedWorkspace.length == 0) {
-    ui.alert(messageText.missingGTMWorkspace);
+    ui.alert(missingWorkspaceMessage);
     return '';
   } else {
-   return selectedWorkspace[0][1];
+    return selectedWorkspace[0][1];
   }
 }
 
 /**
  * Gets the selected workspace name from the GTM Workspace sheet.
- * return {string} The selected workspace name.
+ * @return {string} The selected workspace name, or '' if none is ticked.
  */
 function getSelectedWorkspaceName() {
   const workspaces = getDataFromSheet('gtmWorkspace', 'workspaces list');
   const selectedWorkspace = workspaces.filter(workspace => workspace[2]);
   if (selectedWorkspace.length == 0) {
-    ui.alert(messageText.missingGTMWorkspace);
+    ui.alert(missingWorkspaceMessage);
     return '';
   } else {
-   return selectedWorkspace[0][0];
+    return selectedWorkspace[0][0];
   }
 }
