@@ -18,7 +18,6 @@
  * Writes a user's GTM accounts to the sheet.
  */
 function writeGtmAccountsToSheet() {
-  checkRelease();
   const accounts = listGTMResources('accounts');
   if (accounts.length > 0) {
     const formattedAccounts = accounts.reduce((arr, account) => {
@@ -26,7 +25,7 @@ function writeGtmAccountsToSheet() {
       return arr;
     }, []);
     writeToSheet(formattedAccounts, 'gtmWorkspace', 'accounts list');
-  } 
+  }
 }
 
 /**
@@ -48,7 +47,7 @@ function writeSelectedGtmContainersToSheet() {
       return arr;
     }, []);
     writeToSheet(formattedContainers, 'gtmWorkspace', 'containers list');
-  } 
+  }
 }
 
 /**
@@ -70,7 +69,7 @@ function writeSelectedGtmWorkspacesToSheet() {
       return arr;
     }, []);
     writeToSheet(formattedWorkspaces, 'gtmWorkspace', 'workspaces list');
-  } 
+  }
 }
 
 /**

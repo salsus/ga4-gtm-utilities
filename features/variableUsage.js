@@ -51,9 +51,7 @@ function getAllVariableUsage() {
       const triggerInfo = getVariableUsageForTriggers(triggers, variable);
       const variableInfo = getVariableUsageForVariables(variables, variable);
       finalData.push([
-        buildHyperlinkFormula(
-          `https://tagmanager.google.com/#/container/${variable.path}`,
-          variable.name),
+        `=HYPERLINK("https://tagmanager.google.com/#/container/${variable.path}","${variable.name}")`,
         variable.path,
         tagInfo.tagUsageCount, 
         tagInfo.tagNames,

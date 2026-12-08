@@ -16,10 +16,10 @@
 
 const messageText = {
   newRelease: `
-    There is a new version of this tool available. Please use the latest version of the tool by using the files 
+    There is a new version of this tool available. Please use the latest version of the tool by using the files
     on Github or making a copy of this spreadsheet:
     https://docs.google.com/spreadsheets/d/1yZVgAlMJbCpZDyimdj0h4QHQbogLJZv83oXqRwT-A40/
-    
+
     Update Details:
   `
 }
@@ -40,7 +40,7 @@ function checkRelease() {
     const version = release.tag_name.split('v')[1].split('.');
     const title = 'Update Avilable';
     const message = messageText.newRelease + release.body + `
-    
+
     ` + release.html_url;
     if (parseInt(sheetReleaseVersion[0]) < parseInt(version[0])) {
       const response = ui.alert(title, message, ui.ButtonSet.OK);
